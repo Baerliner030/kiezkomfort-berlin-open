@@ -1,0 +1,456 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KiezKomfort · Berlin</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:0 4% 40px;background:#f7f6ef;color:#133932;font:16px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #9cb6a9;padding:18px 0}header strong{letter-spacing:-1px;font-size:23px}small,footer{font-size:14px}h1{font:normal clamp(35px,5vw,64px)/1.04 Georgia;letter-spacing:-.045em;margin:26px 0 18px}h2,p{margin:10px 0}button,select{background:white;border:1px solid #78928a;border-radius:10px;color:inherit;font:inherit;padding:10px;max-width:100%;min-height:46px;cursor:pointer}button:hover{border-color:#143931;background:#e7efdc}button[aria-pressed=true],.dark{background:#124e43;color:white}nav{margin:18px 0}nav button{flex:auto;font-weight:650}label{display:block;font-weight:600;max-width:100%}select{display:block;width:100%;margin-top:4px;font-weight:400}.grow{flex:1 1 290px;min-width:0}input{width:21px;height:21px;vertical-align:middle;accent-color:#124e43}:focus-visible{outline:4px solid #9a430e;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:15px}.grid>*{min-width:0}svg{width:100%;display:block;background:#e1ebe2;border-radius:18px}article,.card{background:white;border-radius:14px;padding:15px;margin-bottom:10px;overflow-wrap:anywhere}article b{display:block;font-size:18px}article small{color:#126251;font-weight:700}.flag{background:#ffdfab}.tag{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}a{color:#07594d}footer{margin-top:22px;border-top:1px solid #9cb6a9;padding-top:14px}footer a{display:inline-block;margin-right:12px}#filters label{padding:10px 0}summary{cursor:pointer;font-weight:700} [hidden]{display:none!important}
+@media(max-width:720px){.grid{grid-template-columns:100%;gap:12px}svg{max-height:320px}nav button{padding:9px 5px}header{padding:10px 0}}
+@media print{@page{margin:10mm}body{padding:0;font-size:9pt;background:white}nav,button,.controls,#filters,details:not(#moreInfo){display:none}h1{font-size:25pt}.grid{display:grid;grid-template-columns:30% 66%;gap:3%}svg{width:100%}article,.card{padding:6px;margin:0}h2,p{margin:5px 0}footer{margin-top:8px}footer a{display:block;overflow-wrap:anywhere}footer a:after{content:" " attr(href)}footer{font-size:9pt}article{break-inside:avoid}}
+#search{font:inherit;width:100%;margin:4px 0 0;min-height:48px;padding:10px;border-radius:10px;border:1px solid #537669}#matches{max-height:15rem;overflow:auto}#matches button{width:100%;text-align:left;margin:3px 0}#lookup{background:#e1ebe2;padding:14px;border-radius:14px;margin:16px 0}#lookup p:empty{display:none}#print{width:100%;margin-bottom:8px}@media print{#lookup{display:none}}
+#brief{background:#103f39;color:white;border-radius:18px;padding:clamp(14px,3vw,26px);overflow-wrap:anywhere}
+#brief h2{font:normal clamp(26px,4vw,42px) Georgia;margin:6px 0}
+#brief .tag{color:#bfe8d7}#brief strong{color:#ffe3ab}#brief p{margin:7px 0}
+#queue{padding:14px;border:1px solid #78928a;border-radius:12px;margin-bottom:16px}
+#queue select{white-space:nowrap}#queue label{min-width:0}
+@media(max-width:500px){#queue button{width:100%}h1{font-size:32px}#lookup{margin:9px 0}}
+@media print{#brief,#brief strong,#brief .tag{color:#103f39;background:white;padding:0}#brief h2{font-size:17pt}#brief p{margin:2px 0}#intro,#queue,#method{display:none}h1{font-size:16pt;margin:6px 0}header{padding:4px 0}.grid{margin-top:4px}footer{font-size:8pt}}
+</style>
+<style>
+FONTS
+body{max-width:none;padding:0;background:white;color:#19191b;font-family:Berlin,Arial,sans-serif}
+header{border-bottom:2px solid #181818;padding:10px 3%;gap:4px}header strong{font-size:25px}header i{color:#d20b2d;font-style:normal}
+button,select,#search{border:1px solid #aaa;border-radius:7px;color:#171719;min-height:42px;font:inherit;padding:8px}
+button:hover{background:#ffe3e7}button[aria-pressed=true],.dark{background:#171719;color:white}
+:focus-visible{outline:3px solid #004ac4}a{color:#9d0825}#lookup,#queue,.card{background:#f6f4f3;border:none}
+#brief{background:#171719;border-radius:10px;padding:17px}#brief h2{font:700 29px Berlin,Arial,sans-serif}#brief strong,#brief .tag{color:#ffb2bd}#brief .tag{letter-spacing:1px}#brief a{color:white}
+#panel,#tools,footer{padding:15px}#tools{padding-bottom:0}#panel{padding-top:0}#lookup{margin:8px 0;padding:10px}#tip{display:none}
+#tools h1{font:700 28px/1.08 Berlin,Arial,sans-serif;margin:0 0 8px;letter-spacing:-.03em}
+#tools p{margin:6px 0}#tools label{font-size:15px}
+#city{display:block;width:100%;height:100%;background:transparent;max-height:none;border-radius:0;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+#city path[data-k]{cursor:pointer;stroke:#fff;stroke-width:.55;vector-effect:non-scaling-stroke}
+#city path[data-k]:hover{stroke:black;stroke-width:2;fill:#ffb538}
+#city text{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;font-weight:bold;cursor:pointer}
+#city text:hover{fill:#b40020}
+#stage{position:relative;background:radial-gradient(#dcdad8 .8px,transparent .9px) 0 0/14px 14px,#f3f2ef;overflow:hidden}
+#layers,#key,#zoom{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#layers{padding:9px 12px;background:white}#layers button{font-size:15px;flex:1}
+#layers button[aria-pressed=true]{background:#c7092b;border-color:#c7092b}
+#zoom{position:absolute;right:9px;bottom:8px}#zoom button{min-width:42px;font-weight:bold}
+#key{padding:6px 12px;font-size:13px;background:white}#key b{display:inline-block;width:13px;height:13px;border-radius:3px}
+#where{font-size:14px;background:#181818;color:white;padding:7px 12px}
+#atlas{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+#sheet{overflow:auto;min-width:0;background:white}
+#close{position:sticky;top:5px;z-index:3;float:right;margin:6px 6px 0 4px;background:white;border:2px solid #191919}
+#chosen{padding:12px;background:#fff0ef;border-left:5px solid #ce082a;margin:10px 0}
+#chosen h2{font-size:24px;line-height:1.1;margin:6px 0;overflow-wrap:anywhere}
+#chosen button,#print{background:#cc092b;color:white;border:none}
+#chosen p{font-size:15px}#gridline{display:flex;gap:6px}#gridline>*{flex:1;min-width:0}
+#matches{max-height:140px}
+#panel .grid{display:block}#panel #map{max-height:280px}
+#priority{min-width:0}
+@media screen and (min-width:841px){main{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,420px);height:calc(100dvh - 64px);min-height:540px}#sheet{border-left:1px solid #ddd}#atlas{min-width:0}}
+@media screen and (max-width:840px){header{padding:6px 10px}header strong{font-size:21px}header small{font-size:12px}#atlas{height:clamp(420px,calc(84vw + 164px),82dvh)}#layers{padding:6px;gap:4px}#layers button{padding:4px;font-size:14px}#zoom button{padding:3px;min-width:34px;min-height:34px;font-size:14px}#zoom{bottom:2px;right:4px}#stage{padding-bottom:40px}#atlas{height:clamp(480px,calc(84vw + 208px),85dvh)}#key{font-size:12px;line-height:1.3}#sheet.active{position:fixed;z-index:4;bottom:0;left:0;right:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 28px #0003;max-height:52dvh;overscroll-behavior:contain}#tools{padding:10px}#tools h1{font-size:22px}#chosen{margin:0}#tools .row{gap:5px}#lookup .grow{flex-basis:150px}#tools .grow{min-width:0}#sheet.active #heading{display:none}}
+@media print{#atlas,#tools,#close,#intro,nav,#queue{display:none!important}#sheet,#panel,main{display:block;overflow:visible;padding:0}#panel .grid{display:grid}#brief,#brief strong,#brief .tag{background:white;color:black;padding:0}#brief h2{font-size:16pt}footer{padding:3px}#panel #map{max-width:145px}header strong{font-size:14pt}}
+</style>
+<style>
+header{position:sticky;top:0;z-index:9;background:white;padding:7px 2%}
+#help{font-weight:bold;border:1px solid #222;border-radius:22px;padding:5px 16px}
+#assist{padding:9px 2%;background:#ffedea;border-bottom:1px solid #ffcac3}
+#ask,#guide{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+#guide ol{margin:0;padding-left:22px;display:flex;gap:36px;flex-wrap:wrap}
+#guide button,#ask button{padding:6px 12px;min-height:40px}
+#assist button:focus-visible{outline-offset:1px}
+#tools{padding:22px 18px 8px}
+#heading{margin:0 0 14px;font-size:19px;line-height:1.3}
+#lookup{background:white;padding:0}
+#lookup .row{align-items:end;gap:6px}#lookup .grow{flex:1 1 140px}
+#lookup button,#search{height:46px;margin-top:0}
+#matches button{height:auto}
+#sheet.active #lookup,#sheet.active #heading{display:none}
+#chosen{background:white;border:0;padding:0;margin:0}
+#chosen h2{letter-spacing:-.025em;font-size:29px;margin:0 40px 2px 0}
+#chosen p{font-size:17px;line-height:1.32;margin:12px 0}
+#chosen b{font-size:24px}#chosen small{color:#514c4a}
+#chosen button{width:100%;font-weight:bold}
+#close{z-index:5;min-width:42px;font-size:21px;line-height:1;padding:6px}
+#moreInfo{padding:0 18px 12px;clear:both}
+#moreInfo>summary{border-top:1px solid #e1dfdd;padding:12px 0}
+#panel{padding:0}#panel>h1,#intro{display:none}
+#gridline{margin:10px 0}#panel footer{padding:10px 0}
+#panel footer a{padding:6px 0}
+#panel .controls{margin:8px 0}
+#brief{margin-top:12px}
+#ask b{margin-right:6px}
+@media screen and (min-width:841px){main{grid-template-rows:minmax(0,1fr);height:calc(100dvh - 58px - var(--assist,0px));min-height:490px}}
+@media screen and (max-width:840px){
+header{padding:5px 10px}header small{display:none}
+#ask{justify-content:flex-start;gap:6px}#ask b{font-size:15px;line-height:1.24}
+#ask button{flex:1;white-space:nowrap;padding:6px;font-size:14px}
+#guide{justify-content:space-between;font-size:14px}#guide ol{display:block;flex:1 1 210px}
+#assist{padding:8px 10px}
+#tools{padding:12px 14px 4px}#heading{font-size:16px;margin:0}
+#sheet.active{max-height:55dvh}
+#sheet.active #tools{padding-top:14px}
+#chosen h2{font-size:23px}#chosen p{font-size:16px;margin:6px 0 10px}
+#chosen b{font-size:20px}#moreInfo{padding:4px 14px 6px}
+#moreInfo>summary{padding:9px 0}
+body:has(#sheet.active) #zoom{top:4px;bottom:auto;right:5px}
+body:has(#sheet.active) #stage{padding-top:40px;padding-bottom:0}
+body:has(#sheet.active) #atlas{height:max(385px,66dvh)}
+#sheet.active #panel{padding-bottom:22px}
+}
+@media print{header{position:static}#help,#assist,#moreInfo>summary,#gridline,#example,#tools{display:none!important}#moreInfo{padding:0}#sheet.active{max-height:none;position:static}#panel footer a{padding:0}}
+</style>
+<style>
+:focus-visible{outline:3px solid #0046a6!important;outline-offset:2px;box-shadow:0 0 0 2px white!important}
+:focus{scroll-margin:72px 5px 18px}
+#brief:focus-visible,#sheet :focus-visible{outline-offset:-3px}
+#brief :focus-visible{outline-color:white!important}
+button,select,#search{border-color:#656565}#search::placeholder{color:#585858}
+#directory,#sample{margin:12px 0;border-top:1px solid #909090}
+#directory summary,#sample summary{padding:12px 3px}
+#directory select,#directory button{margin:5px 0}
+#tabwrap{overflow:auto;max-height:42vh;padding:4px}
+#tabwrap table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+#tabwrap td,#tabwrap th{text-align:left;padding:5px 3px;border-bottom:1px solid #ccc;overflow-wrap:anywhere}
+#tabwrap button{border:0;text-align:left;text-decoration:underline;color:#950021;overflow-wrap:anywhere;padding:3px}
+#tabwrap caption{text-align:left;font-weight:bold}
+#threshold{display:block;color:#353535;font-size:14px;margin-bottom:8px}
+#sample{font-size:15px}
+#key b{border:1px solid #615348}
+@media print{#directory,#sample{display:none}}
+</style><header><strong>KiezKomfort<i> / Berlin</i></strong><small>Unabhängiger Prototyp</small><button id="help" aria-controls="guide" aria-expanded="false">Hilfe</button></header>
+<style>
+#assist{display:flex;align-items:center;justify-content:center;gap:10px}
+#mascot{flex:none;width:58px}#mascot svg{width:100%;background:none;height:auto;max-height:none}
+#assist:has(#ask[hidden]) #mascot{width:40px}
+#ask b:before{content:'Berliner Erklärbär';display:block;font-weight:400;font-size:13px;color:#8c0a21}
+#guide{flex-wrap:nowrap}#guide ol{font-size:15px}
+@media(max-width:1120px){#guide ol{display:block}#guide{gap:6px}}
+@media(max-width:620px){#assist{gap:6px}#mascot{width:44px}#ask button{font-size:13px;padding:4px 6px}#ask b{width:100%;font-size:14px}#guide{flex-wrap:wrap}#guide ol{font-size:14px}#assist:has(#ask[hidden]) #mascot{width:32px}}
+</style><section id="assist" aria-label="Berliner Erklärbär · Kartenhilfe">
+<div id="mascot"><svg viewBox="0 0 120 120" aria-label="Ein lächelnder Bär mit rotem Schal" role="img"><circle cx="29" cy="33" r="13" fill="#242327"/><circle cx="91" cy="33" r="13" fill="#242327"/><rect x="22" y="33" width="76" height="65" rx="33" fill="#242327"/><ellipse cx="60" cy="73" rx="25" ry="17" fill="#f3e5d6"/><path d="M47 64h26l-13 9Z" fill="#242327"/><path d="M49 76q11 13 22 0" fill="none" stroke="#242327" stroke-width="3"/><g fill="#fff"><circle cx="42" cy="54" r="4"/><circle cx="78" cy="54" r="4"/></g><path fill="#d20b2d" d="M25 92h70v13H25zM76 101h15v14H76z"/></svg></div><div id="ask"><b>Soll ich dir kurz zeigen, wie die Karte funktioniert?</b><button class="dark" id="explain">Kurz erklären</button><button id="direct">Direkt erkunden</button></div>
+<div id="guide" hidden><ol tabindex="-1" id="steps" aria-label="Karte in drei Schritten"><li>Bezirk zum Zoomen wählen oder Kiez suchen.</li><li>Ebene wählen und eine Fläche antippen.</li><li>Lückenblatt oder Details öffnen.</li></ol><button id="done">Schließen</button></div></section>
+<noscript>Für die interaktive Karte bitte JavaScript im Browser aktivieren.</noscript><main><section id="atlas" aria-label="Berlin erkunden">
+<div id="layers"><button id="heat" aria-pressed="true">Hitze</button><button id="quiet" aria-pressed="false">Ruheflächen</button><button id="rooms" aria-pressed="false">Kühle Räume</button></div>
+<div id="stage"><svg id="city" role="img" aria-label="Berlin mit Spree und zwölf Bezirken. Alternativ über Bezirkswahl oder Kiezsuche bedienen."></svg>
+<div id="zoom"><button id="less" aria-label="Verkleinern">−</button><button id="more" aria-label="Vergrößern">+</button><button id="reset">Ganz Berlin</button></div></div>
+<div id="key"></div><div id="where" role="status">Bezirk zum Zoomen oder Fläche für einen Kiez wählen</div></section>
+<aside id="sheet" aria-label="Auswahl und Lückenblatt"><button id="close" hidden aria-label="Auswahl schließen">×</button>
+<div id="tools"><section id="chosen" aria-label="Ausgewählter Kiez" hidden tabindex="-1"></section>
+<p id="heading">Kiez wählen und prüfen, welche kühlen Räume im Umkreis erfasst sind. <strong id="radiusHint">500 m Luftlinie</strong> ab Prüfpunkt, kein Gehweg.</p>
+<form role="search" aria-label="Kiezsuche" id="lookup" autocomplete="off">
+<div class="row" style="align-items:end"><label class="grow">Kiez suchen<input id="search" type="search" aria-describedby="tip" maxlength="90" placeholder="z. B. Alexanderplatz"></label><button class="dark" type="submit">Suchen</button></div>
+<small id="tip">Nach Planungsraum, Bezirk oder ID suchen. Die Suche läuft lokal nach Eingabe und Enter.</small>
+<p role="status" aria-atomic="true" id="message"></p><div id="matches"></div></form>
+<details id="directory"><summary id="tableToggle">Tabelle &amp; CSV nach Bezirk</summary>
+<label>Bezirk filtern<select id="filterDistrict"><option value="">Ganz Berlin</option></select></label>
+<p id="rowCount" role="status"></p>
+<button id="csv">Auswahl als CSV</button>
+<div id="tabwrap" role="region" aria-label="Planungsräume mit Luftlinienentfernungen" tabindex="0">
+<table><caption>Je Prüfpunkt zum nächsten erfassten kühlen Raum</caption><thead><tr><th scope="col">Kiez</th><th scope="col">Hitze</th><th scope="col">Luftlinie</th></tr></thead><tbody id="tableRows"></tbody></table></div>
+<small>Kieznamen öffnen das Lückenblatt. Bezugsjahr der Hitze 2023/24. Datenabruf DATEHERE. Ein fehlender Eintrag belegt keine fehlende Versorgung.</small></details>
+</div><details id="moreInfo" hidden><summary id="detailToggle">Details &amp; Quellen</summary><div id="panel"><div class="controls"><label>Prüfradius<select id="radius"><option>300 m</option><option selected>500 m</option><option>1000 m</option></select></label><select hidden id="area" aria-label="Planungsraum wählen"></select></div><h1 id="title">Wo zuerst nachfragen?</h1>
+<p id="intro">Das Lückenblatt verbindet Hitze und Entfernung, damit Bezirke ihre nächsten Vor-Ort-Prüfungen planen können.</p>
+<section id="brief" hidden role="region" tabindex="-1" aria-live="polite" aria-atomic="true" aria-label="Prüfauftrag"></section>
+<div id="gridline"><label>Bezirk<select id="district"><option value="">Ganz Berlin</option></select></label><label>Kiez<select id="pick"><option value="">Auswählen</option></select></label></div>
+<button id="example">Beispiel · Stülerstraße</button><nav><button id="find" aria-pressed="false">Ort finden</button><button id="gap" aria-pressed="true">Lückenblatt</button></nav><button hidden class="dark" id="print">Lückenblatt drucken</button>
+<section id="queue" hidden tabindex="-1" aria-label="Prüfliste"><h2 id="compare"></h2>
+<p>Von 542 Planungsräumen gelten 121 als thermisch hoch belastet. Die Liste zeigt davon alle, deren Prüfpunkt weiter als der gewählte Radius vom nächsten erfassten Raum liegt. Größte Luftlinie zuerst. Das ist eine Reihenfolge für Nachfragen, keine Bewertung der Versorgung.</p>
+<div class="row" style="align-items:end"><label class="grow">Prüfliste nach Luftlinie<select id="priority"></select></label><button id="open">Blatt anzeigen</button></div></section>
+<div class="row" id="filters"><button>Kühle Räume</button><button>Trinkwasser</button><button>Ruheflächen</button><label><input type="checkbox" id="access"> als rollstuhlgerecht gemeldet</label></div>
+<details id="sample"><summary>Was ändert eine Brücke?</summary>
+<p>Zwei Stichproben nahe 500 m. In beiden Fällen kreuzt die direkte Linie Wasser.</p>
+<ul><li>Heine-Viertel West → KREATIVHAUS. Direkt 433 m, mit Inselbrücke rund 510 m.</li><li>Reichenberger Straße West → elele Nachbarschaftszentrum. Direkt 523 m, mit Hobrechtbrücke rund 691 m.</li></ul>
+<p>Vergleichsrechnung je Beispiel: Gerade zum Brückenanfang, amtliche Abschnittslänge (51,23 bzw. 58,97 m), Gerade vom anderen Ende zum Raum. Die Zubringer sind Luftlinien. Andere Querungen, Gehwege, Sperrungen und Zugänge wurden nicht geprüft. Das sind keine Routen. Die Berliner Zahlen bleiben unverändert.</p>
+<a href="https://daten.berlin.de/datensaetze/detailnetz-berlin-wfs-4f2045ef">Detailnetz Berlin · Brückenabschnitte</a> und <a href="https://daten.berlin.de/datensaetze/gewasserverzeichnis-wfs-353f1716">Gewässerverzeichnis</a> · Abruf 21.12.2026 · DL-DE Zero 2.0</details>
+<p id="method"><b>Der Prüfpunkt</b> liegt rechnerisch innerhalb des gewählten Gebiets. Er steht für keine bestimmte Wohnadresse. Luftlinien sagen nichts über Fußwege oder die Versorgung aller Menschen im Viertel aus.</p><p id="status" role="status">Daten konnten nicht geladen werden. Datei vollständig herunterladen und mit JavaScript im Browser öffnen.</p>
+<div class="grid"><div><svg id="map" viewBox="0 0 440 390" role="img" aria-label="Nordorientierte Karte der Planungsräume mit nummerierten Treffern aus der Liste"></svg>
+<p><small>◆ Prüfpunkt im markierten Planungsraum · gestrichelter Kreis = Prüfradius · Nummern wie in der Liste. Grenzen vereinfacht.</small></p>
+<details><summary>Wie genau ist das?</summary><p>Die thermische Belastung fasst gefühlte Wärme am Tag (PET) und nächtliche Lufttemperatur zusammen. Ein geometrischer Innenpunkt pro Planungsraum, kein Wohnort. Die fünf nächsten Einträge nach Luftlinie können außerhalb des Kreises liegen. Straßen, Barrieren, Öffnung und tatsächliche Kühlung sind ungeprüft. Für Ruheflächen zählt ein Innenpunkt, kein Zugang. Mehrere Einträge können am selben Ort liegen.</p></details></div>
+<section id="results" aria-label="Ergebnisse"></section></div><footer><b>Berlin · Sechs Kartenebenen · jeweils abgerufen DATEHERE · Datenlizenz Deutschland – Zero 2.0</b><br>
+<a href="https://daten.berlin.de/datensaetze/kuhle-raume-hitzeschutz-wfs-89e7079b">Kühle Räume · SenWGP</a>
+<a href="https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3">Brunnen · BWB</a>
+<a href="https://daten.berlin.de/datensaetze/ruhige-gebiete-und-ruhe-und-erholungsflachen-2024-wfs-76fcfd5b">Ruheflächen 2024 · SenMVKU</a>
+<a href="https://daten.berlin.de/datensaetze/umweltgerechtigkeit-2023-2024-umweltatlas-wfs-2d02ba21">Umweltgerechtigkeit 2023/24 · SenMVKU</a>
+<a href="https://www.berlin.de/umweltatlas/mensch/umweltgerechtigkeit/2024/karten/artikel.1583970.php">Hitzeindikator</a>
+<a href="https://www.govdata.de/dl-de/zero-2-0">Lizenz</a><a href="https://daten.berlin.de/datensaetze/gewasserverzeichnis-wfs-353f1716">Gewässer · SenMVKU</a><a href="https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d">Bezirke · SenStadt</a><a href="https://www.berlin.de/hitzeschutz/hitzeaktionsplan/kuehle-raeume-1588415.php">Feedback zu Räumen</a></footer>
+</div></details></aside></main>
+<script id="data" type="application/json">DATAHERE</script>
+<script>
+const $=id=>document.getElementById(id), escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+try{
+const [areas,places]=JSON.parse($('data').textContent)
+if(areas.length!==542||areas.filter(a=>a.heat==='hoch').length!==121||areas.some(a=>!['hoch','mittel','gering'].includes(a.heat))||[140,242,50].some((n,i)=>places.filter(p=>p.kind===i).length!==n)||[...areas,...places].some(v=>!v.name||(v.id&&!v.district)||v.pt.length!==2||!v.pt.every(Number.isFinite)))throw Error()
+const supportedRadii=['300','500','1000']
+function makeSheetLink(id,r){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('plr',id);url.searchParams.set('radius',String(r));return url.href}
+const area=$('area'),access=$('access'),buttons=[...$('filters').querySelectorAll('button')]
+let gap=true,kind=0
+const label=a=>a.name+' · '+a.district+' · '+a.id
+const fold=t=>t.toLowerCase().normalize('NFC').replaceAll('ß','ss').replace(/ae|ä/g,'a').replace(/oe|ö/g,'o').replace(/ue|ü/g,'u').replace(/[^a-z0-9]+/g,' ').trim()
+function resetSearch(){
+ $('matches').replaceChildren()
+ $('message').textContent=''
+ $('search').value=''
+}
+$('search').oninput=()=>{$('message').textContent='';$('matches').replaceChildren()}
+$('lookup').onsubmit=e=>{
+ e.preventDefault()
+ const query=fold($('search').value)
+ const hits=query?areas.filter(a=>query.split(' ').every(q=>fold(label(a)).includes(q))):[]
+ $('matches').replaceChildren()
+ $('message').textContent=hits.length?hits.length+' Treffer. Mit Tab zur Auswahl.':(query?'Keine Treffer. ':'Bitte einen Namen oder eine ID eingeben. ')+'Auswahl bleibt bei '+area.selectedOptions[0].text+'.'
+ for(const a of hits){
+  const button=document.createElement('button')
+  button.type='button';button.textContent=label(a)
+  button.onclick=()=>choose(a.id)
+  $('matches').append(button)
+ }
+ if(!hits.length)$('search').focus()
+ else $('lookup').querySelector('button').focus()
+}
+areas.sort((a,b)=>a.name.localeCompare(b.name,'de')).forEach(a=>area.add(new Option(label(a),a.id)))
+const example=()=>{resetSearch();gap=true;area.value='01100101';$('radius').selectedIndex=1;kind=0;access.checked=false;render()}
+const distance=(a,b)=>Math.hypot(a.pt[0]-b.pt[0],a.pt[1]-b.pt[1])
+const cool=places.filter(p=>!p.kind),accessible=cool.filter(p=>p.access==='rollstuhlgerecht')
+const nearest=(a,list)=>Math.min(...list.map(p=>distance(a,p)))
+function render(){
+ const a=areas.find(v=>v.id===area.value),r=parseInt($('radius').value),k=gap?0:kind
+ $('brief').hidden=$('intro').hidden=$('queue').hidden=!gap; $('print').hidden=!gap; $('print').onclick=()=>window.print()
+ $('title').textContent=gap?'Wo zuerst nachfragen?':'Wo kann ich mich abkühlen?'
+ $('find').ariaPressed=String(!gap);$('gap').ariaPressed=String(gap);$('filters').hidden=gap
+ buttons.forEach((b,i)=>b.ariaPressed=String(k===i));access.parentElement.hidden=k!==0
+ const rows=places.filter(p=>p.kind===k&&!p.info.includes("außer Betrieb")&&(gap||k!==0||!access.checked||p.access==='rollstuhlgerecht')).map(p=>({...p,d:distance(a,p)})).sort((x,y)=>x.d-y.d)
+ const hits=rows.filter(p=>p.d<=r).length,top=rows.slice(0,gap?1:5),meters=n=>Math.round(n)+' m'
+ $('status').textContent=a.name+' · '+a.district+' · '+hits+' '+['kühle Räume','Brunnen','Ruheflächen'][k]+' im Radius von '+r+' m. Luftlinie ab Prüfpunkt, keine Gehzeit. Kein Live-Status.'+(k===0?' Rollstuhlzugang laut Meldung. Weitere Barrieren und WC ungeprüft.':k===2?' Amtliche RuEF 2024. Keine Garantie für Ruhe oder freien Zugang.':'')+(k===1?' Saison Mai bis Oktober. 8 als außer Betrieb gemeldete Einträge ausgeblendet.':'')
+ const list=top.map((p,i)=>'<article><small>'+(i+1)+'  /  '+meters(p.d)+' · '+(p.d<=r?'im Radius':'außerhalb')+'</small><b>'+escapeText(p.name)+'</b>'+escapeText(p.info)+(p.access?'<br>Zugang laut Quelle · '+escapeText(p.access)+(!gap?'<br>Öffnung laut Datensatz · '+(p.hours?escapeText(p.hours).replaceAll('\n','<br>'):'Sonderangabe vor Ort erfragen')+' · bitte vor Besuch prüfen':''):'')+'</article>').join('')
+ if(!gap)$('results').innerHTML=(!hits?'<div class="card flag">Im Prüfkreis ist kein passender Eintrag erfasst. Die nächsten Einträge außerhalb folgen.</div>':'')+list
+ else{
+ const hot=areas.filter(x=>x.heat==='hoch')
+ const pending=hot.map(x=>({x,d:nearest(x,cool)})).filter(item=>item.d>r).sort((l,h)=>h.d-l.d)
+ const count=pending.length
+ const action=hits?'Beim gelisteten Haus vor Ort die Zeiten und den Zugang an Hitzetagen prüfen.':'Im Prüfkreis bei einer öffentlichen Einrichtung nachfragen, ob sie an Hitzetagen einen kühlen Innenraum anbietet. Zugang und Zeiten vor Ort dokumentieren.'
+ $('brief').innerHTML='<span class="tag">Lückenblatt · '+a.id+' · '+escapeText(a.district)+'</span><h2>'+escapeText(a.name)+'</h2><p>Thermische Belastung <strong>'+a.heat+'</strong> · Umweltatlas 2023/24</p><p><strong>'+meters(top[0].d)+' Luftlinie</strong> vom berechneten Innenpunkt zum nächsten gelisteten kühlen Raum · '+escapeText(top[0].name)+'</p><p>'+(hits?hits+(hits===1?' Raum erfasst':' Räume erfasst'):'Kein kühler Raum erfasst')+' im Radius von '+r+' m Luftlinie. Ein einzelner Punkt belegt weder Fußwege noch die tatsächliche Versorgung.</p><p><strong>Vor Ort prüfen</strong> · Anlaufstelle Bezirksamt '+escapeText(a.district)+'. '+action+'</p><ul><li>Öffnung an Hitzetagen und nutzbare Zeiten klären.</li><li>Eingang, Stufen und nutzbare Sitzplätze vor Ort prüfen.</li><li>Bestätigte Ergänzungen über den offiziellen Hitzeschutz melden.</li></ul><p><a style="color:white" id="sheetLink" href="'+makeSheetLink(a.id,r)+'">Link zu diesem Prüfblatt</a> · Planungsraum und Radius, keine persönlichen Daten.</p><small>Datenabruf DATEHERE · 140 erfasste Räume</small>'
+ $('brief').insertAdjacentHTML('beforeend','<p class="controls"><a style="color:white" href="#queue">Zur Prüfliste · '+count+' von 121</a> &nbsp; <a style="color:white" href="#print">Zum Druck</a></p>')
+ $('compare').textContent=count+' von '+hot.length+' Prüfpunkten außerhalb von '+r+' m'
+ $('priority').replaceChildren(...pending.map(({x,d})=>new Option(meters(d)+' · '+label(x),x.id)))
+ $('open').onclick=()=>choose($('priority').value)
+ $('results').innerHTML='<div class="card flag"><b>Berlinvergleich · '+count+' von '+hot.length+' Prüfpunkten</b><p>Unter den 121 thermisch hoch belasteten Planungsräumen liegen '+count+' Prüfpunkte über der gewählten Grenze von '+r+' m. Alle 140 gelisteten Räume zählen.</p>Lärm im Gebiet '+(a.noise||'ohne Angabe')+' · Grünversorgung '+(a.green||'ohne Angabe')+' (Umweltatlas 2023/24).<p>Nächster als rollstuhlgerecht gemeldeter Raum in '+meters(nearest(a,accessible))+' Luftlinie.</p></div>'+list+'<p>Hinweise zu weiteren Räumen können über Berlin.de → Hitzeschutz → Kühle Räume weitergegeben werden.</p>'
+
+ }
+ const scale=158/Math.max(r,top.at(-1).d),X=x=>220+(x-a.pt[0])*scale,Y=y=>195-(y-a.pt[1])*scale
+ function shape(v,color){
+ if(!v.shape)return ''
+ return '<path fill-rule="evenodd" stroke="#75978d" fill="'+color+'" d="'+v.shape.map(ring=>'M'+ring.map(([x,y])=>X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('L')+'Z').join('')+'"/>'
+ }
+ const points=new Set()
+ $('map').innerHTML=areas.filter(v=>distance(a,v)*scale<360+5500*scale).map(v=>shape(v,v===a?'#b2dac8':'none')).join('')+top.map(v=>shape(v,'#85bf83')).join('')+'<circle cx="220" cy="195" r="'+r*scale+'" fill="none" stroke="#204a42" stroke-width="2" stroke-dasharray="6 4"/><path d="M220 184l11 11-11 11-11-11Z" fill="#9f410c" stroke="white" stroke-width="2"/><text x="15" y="27">↑ N</text>'+top.map((p,i)=>{
+ let x=X(p.pt[0]),y=Y(p.pt[1]),u=x,v=y
+ while([...points].some(([m,n])=>Math.hypot(u-m,v-n)<31)||Math.hypot(u-220,v-195)<26)v+=y>195?-32:32
+ points.add([u,v])
+ return '<path stroke="#124e43" d="M'+x+' '+y+'L'+u+' '+v+'"/><circle cx="'+x+'" cy="'+y+'" r="3"/><circle cx="'+u+'" cy="'+v+'" r="15" fill="#124e43" stroke="white"/><text x="'+u+'" y="'+(v+6)+'" fill="white" text-anchor="middle">'+(i+1)+'</text>'
+ }).join('')
+}
+buttons.forEach((b,i)=>b.onclick=()=>{kind=i;render()})
+$('find').onclick=()=>{gap=false;render()};$('gap').onclick=()=>{gap=true;render()}
+function threshold(){
+ const r=parseInt($('radius').value)
+ $('radiusHint').textContent=r+' m Luftlinie'
+ if(!selected||!$('threshold'))return
+ const n=cool.filter(x=>distance(selected,x)<=r).length
+ $('threshold').textContent=r+' m Luftlinie · '+(n?n+(n===1?' Raum erfasst':' Räume erfasst'):'Kein Raum erfasst')+'. Keine Gehstrecke.'
+}
+access.onchange=render
+$('radius').onchange=()=>{render();threshold()}
+const [districts,water]=GEOHERE
+const city=$('city'),sheet=$('sheet'),district=$('district'),pick=$('pick')
+const names=Object.keys(districts).sort()
+let selected=null,view,drag,skip=false
+const line=rings=>rings.map(ring=>'M'+ring.map(([x,y])=>x+' '+(-y)).join('L')+'Z').join('')
+const path=(rings,attrs)=>'<path d="'+line(rings)+'" fill-rule="evenodd" vector-effect="non-scaling-stroke" '+attrs+'/>'
+const shapes=areas.map(a=>path(a.shape,'data-k="'+a.id+'"')).join('')
+city.innerHTML='<g id="blocks">'+shapes+'</g><g pointer-events="none">'+water.map(g=>path(g,'fill="#46b6ef" stroke="#138ad4" stroke-width="1.6"')).join('')+names.map(n=>path(districts[n][0],'fill="none" stroke="#382e2b" stroke-width="1.2"')).join('')+'</g><g pointer-events="none" id="overlay"></g><g id="labels"></g>'
+const blocks=[...$('blocks').children]
+const on=id=>$(id).ariaPressed==='true'
+const palette={hoch:'#ed645c',mittel:'#ffb48c',gering:'#fff0d6'}
+const short={'Friedrichshain-Kreuzberg':'Fhain-Xberg','Tempelhof-Schöneberg':'TS','Charlottenburg-Wilmersdorf':'CW','Marzahn-Hellersdorf':'MH','Steglitz-Zehlendorf':'SZ','Treptow-Köpenick':'TK','Lichtenberg':'Lbg.'}
+function paint(){
+ const [cx,cy,w,h]=view
+ city.setAttribute('viewBox',[cx-w/2,-cy-h/2,w,h].join(' '))
+ const unit=Math.max(w/(city.clientWidth||600),h/(city.clientHeight||500))
+ const small=city.clientWidth<560
+ blocks.forEach((b,i)=>b.setAttribute('fill',areas[i]===selected?'#fcce22':on('heat')?palette[areas[i].heat]:'#e0ddd7'))
+ let overlay=on('quiet')?places.filter(p=>p.kind===2).map(p=>path(p.shape,'fill="#178c56" opacity=".8" stroke="#005e30"')).join(''):''
+ if(on('rooms'))overlay+=cool.map(p=>'<circle cx="'+p.pt[0]+'" cy="'+(-p.pt[1])+'" r="'+unit*(small?2.6:4)+'" fill="#111" stroke="white" stroke-width="'+unit+'"/>').join('')
+ if(selected)overlay+=path(selected.shape,'stroke="black" stroke-width="2.7" fill="none"')+'<circle cx="'+selected.pt[0]+'" cy="'+(-selected.pt[1])+'" r="'+unit*6+'" fill="#c50828" stroke="white" stroke-width="'+unit*2+'"/>'
+ $('overlay').innerHTML=overlay
+ const txt=(x,y,t,attrs,size)=>'<text x="'+x+'" y="'+(-y)+'" text-anchor="middle" '+attrs+' style="font-size:'+unit*size+'px;stroke-width:'+unit*3+'px">'+t+'</text>'
+ let labels=''
+ if(w>30000){
+ names.forEach(n=>{
+ let [x,y]=districts[n][1]
+ if(n==='Neukölln')y-=1900
+ if(n==='Tempelhof-Schöneberg')x-=1200
+ if(n==='Friedrichshain-Kreuzberg')y-=900
+ if(n==='Lichtenberg')y+=1550
+ if(n==='Spandau')y+=3100
+ let parts=(small&&short[n]||n).split('-')
+ parts.forEach((t,i)=>labels+=txt(x,y-i*unit*14,t,'data-d="'+n+'"',small?10:13))
+ })
+ labels+=txt(398000,5814800,'Spree','pointer-events="none" fill="#005fa3" font-style="italic"',small?10:14)
+ }else{
+ const used=[]
+ for(const a of [selected,...areas].filter(Boolean)){
+ const [x,y]=a.pt,l=a.name.length*3.4*unit
+ if(Math.abs(x-cx)>w/2-l||Math.abs(y-cy)>h/2-14*unit||used.some(([u,v,r])=>Math.abs(y-v)<22*unit&&Math.abs(x-u)<r+l))continue
+ used.push([x,y,l]);labels+=txt(x,y+unit*8,escapeText(a.name),'pointer-events="none"',small?11:12)
+ }
+ }
+ $('labels').innerHTML=labels
+ $('key').innerHTML=(on('heat')?'<b style="background:#fff0d6"></b> gering <b style="background:#ffb48c"></b> mittel <b style="background:#ed645c"></b> hoch · Hitze 2023/24 ':'')+'<b style="background:#138ad4"></b> Spree u. a.'+(on('quiet')?' · 🟩 RuEF 2024':'')+(on('rooms')?' · ● kühler Raum':'')+(selected?' · Gelb = Auswahl':'')
+}
+function choices(n){
+ district.value=n
+ pick.replaceChildren(new Option('Auswählen',''),...areas.filter(a=>!n||a.district===n).map(a=>new Option(a.name+' · '+a.id,a.id)))
+}
+function frame(rings,min){
+ const pts=rings.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),b=Math.min(...ys),t=Math.max(...ys)
+ view=[(l+r)/2,(t+b)/2,Math.max(min,(r-l)*1.24),Math.max(min,(t-b)*1.24)]
+}
+let previous=$('reset')
+function resizeGuide(){
+ document.documentElement.style.setProperty('--assist',$('assist').offsetHeight+'px')
+ paint()
+}
+function hideGuide(target){
+ $('guide').hidden=$('ask').hidden=$('assist').hidden=true
+ $('help').ariaExpanded='false'
+ resizeGuide()
+ if(target)target.focus({preventScroll:true})
+}
+function showGuide(){
+ window.scrollTo(0,0)
+ $('ask').hidden=true;$('guide').hidden=$('assist').hidden=false
+ $('help').ariaExpanded='true'
+ resizeGuide()
+ $('steps').focus({preventScroll:true})
+}
+$('direct').onclick=()=>hideGuide($('heat'))
+$('explain').onclick=showGuide
+$('help').onclick=()=> $('guide').hidden?showGuide():hideGuide($('help'))
+$('done').onclick=()=>hideGuide($('help'))
+$('moreInfo').ontoggle=()=>{
+ if(!$('moreInfo').open&&selected)sheet.scrollTop=0
+}
+window.addEventListener('resize',resizeGuide)
+let visibleRows=[]
+function refreshTable(){
+ const n=$('filterDistrict').value
+ visibleRows=areas.filter(x=>!n||x.district===n).map(x=>{
+  const room=cool.reduce((best,y)=>distance(x,y)<distance(x,best)?y:best)
+  return [x.id,x.name,x.district,x.heat,Math.round(distance(x,room)),room.name]
+ })
+ $('tableRows').innerHTML=visibleRows.map(([id,name,district,heat,d])=>'<tr><th scope="row"><button data-id="'+id+'">'+escapeText(name)+'</button><br><small>'+escapeText(district)+'</small></th><td>'+heat+'</td><td>'+d+' m</td></tr>').join('')
+ $('rowCount').textContent=visibleRows.length+' Planungsräume · '+(n||'Berlin')
+ $('tabwrap').scrollTop=0
+}
+names.forEach(n=>$('filterDistrict').add(new Option(n,n)))
+$('filterDistrict').onchange=refreshTable
+$('directory').ontoggle=()=>{if($('directory').open)refreshTable()}
+$('tableRows').onclick=e=>{
+ if(!e.target.dataset.id)return
+ choose(e.target.dataset.id)
+ previous=$('tableToggle')
+ $('go').click()
+}
+$('csv').onclick=()=>{
+ const quote=v=>'"'+String(v).replaceAll('"','""')+'"'
+ const rows=[['PLR_ID','Planungsraum','Bezirk','Hitze 2023/24','Luftlinie in m','Nächster erfasster Raum','Abruf'],...visibleRows.map(r=>[...r,'DATEHERE'])]
+ const file=new Blob(['\uFEFF'+rows.map(row=>row.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(file);link.download='KiezKomfort-'+($('filterDistrict').value||'Berlin')+'.csv';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+function closePanel(){
+ threshold()
+ $('directory').hidden=false
+ $('directory').open=false
+
+ $('moreInfo').open=false
+
+ sheet.classList.remove('active');$('chosen').hidden=$('close').hidden=$('moreInfo').hidden=true;selected=null;pick.value='';sheet.scrollTop=0
+}
+function browse(n=''){
+ $('filterDistrict').value=n
+ closePanel();resetSearch();choices(n)
+ if(n)frame(districts[n][0],8000)
+ else view=[392900,5816800,48300,39900]
+ $('where').textContent=n?n+' · Kiez auf der Karte oder in der Liste wählen':'Bezirk zum Zoomen oder Fläche für einen Kiez wählen'
+ paint()
+}
+function choose(id){
+ if(!id)return browse(district.value)
+ if(!selected)previous=$('lookup').contains(document.activeElement)?$('search'):$('reset')
+ hideGuide()
+ $('moreInfo').open=false
+ $('directory').hidden=true
+ selected=areas.find(a=>a.id===id)
+ const a=selected
+ choices(a.district);pick.value=area.value=id;resetSearch();gap=true
+ sheet.classList.add('active');$('chosen').hidden=$('close').hidden=$('moreInfo').hidden=false
+ frame(a.shape,3300);paint();render()
+ $('where').textContent=a.district+' / '+a.name
+ const near=cool.slice().sort((p,q)=>distance(a,p)-distance(a,q))[0]
+ $('chosen').innerHTML='<h2>'+escapeText(a.name)+'</h2><small>'+escapeText(a.district)+'</small><p><b>'+Math.round(distance(a,near))+' m</b> Luftlinie vom Prüfpunkt zum nächsten gelisteten kühlen Raum</p><span id="threshold" role="status"></span><button id="go" aria-controls="moreInfo">Lückenblatt öffnen</button>'
+ threshold();
+ $('go').onclick=()=>{
+  gap=true;render();$('moreInfo').open=true
+  $('brief').focus({preventScroll:true});sheet.scrollTop=$('brief').getBoundingClientRect().top-sheet.getBoundingClientRect().top+sheet.scrollTop-8
+ }
+ $('chosen').focus({preventScroll:true});sheet.scrollTop=0;window.scrollTo(0,0)
+}
+names.forEach(n=>district.add(new Option(n,n)))
+district.onchange=()=>browse(district.value);pick.onchange=()=>choose(pick.value)
+$('close').onclick=()=>{closePanel();paint();$('where').textContent='Weitere Fläche wählen oder ganz Berlin anzeigen';window.scrollTo(0,0);previous.focus({preventScroll:true})}
+$('reset').onclick=()=>{for(const id of ['heat','quiet','rooms'])$(id).ariaPressed=String(id==='heat');access.checked=false;kind=0;$('radius').selectedIndex=1;browse()}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return
+ if(!$('assist').hidden){hideGuide($('help'));return}
+ if($('moreInfo').open){$('moreInfo').open=false;$('detailToggle').focus({preventScroll:true});sheet.scrollTop=0;return}
+ if(selected)$('close').click();else if($('directory').open){$('directory').open=false;$('tableToggle').focus()}})
+for(const id of ['heat','quiet','rooms'])$(id).onclick=()=>{$(id).ariaPressed=String(!on(id));paint()}
+function zoom(f){
+ f=Math.max(1200/view[2],Math.min(f,48300/view[2]))
+ view[2]*=f;view[3]*=f;paint()
+}
+$('more').onclick=()=>zoom(.65);$('less').onclick=()=>zoom(1.55)
+city.onwheel=e=>{if(!e.ctrlKey){e.preventDefault();zoom(e.deltaY>0?1.2:.82)}}
+city.onpointerdown=e=>{skip=false;drag=[e.clientX,e.clientY,...view,e.target]}
+city.onpointermove=e=>{
+ if(!drag){
+ if(e.target.dataset.k)$('where').textContent=label(areas.find(a=>a.id===e.target.dataset.k))
+ if(e.target.dataset.d)$('where').textContent=e.target.dataset.d+' · zum Bezirk zoomen'
+ return
+ }
+ const [x,y,c,d,w,h]=drag,u=Math.max(w/city.clientWidth,h/city.clientHeight)
+ if(Math.hypot(e.clientX-x,e.clientY-y)>6){
+ skip=true;city.setPointerCapture(e.pointerId)
+ view=[Math.max(370000,Math.min(416000,c-(e.clientX-x)*u)),Math.max(5799500,Math.min(5836000,d+(e.clientY-y)*u)),w,h];paint()
+ }
+}
+city.onpointerup=e=>{
+ if(!drag)return
+ const t=drag[6].dataset;drag=null
+ if(skip)return
+ if(t.d){browse(t.d);}else if(t.k)choose(t.k)
+}
+city.onpointercancel=()=>drag=null
+city.onpointerleave=()=>{if(!skip)drag=null}
+window.addEventListener('resize',paint)
+$('example').onclick=()=>{$('radius').selectedIndex=1;choose('01100101')}
+area.onchange=()=>choose(area.value)
+browse();resizeGuide()
+const input=new URLSearchParams(location.search),requestedId=input.get('plr'),requestedRadius=input.get('radius');
+if(requestedId&&areas.some(a=>a.id===requestedId)){
+ if(supportedRadii.includes(requestedRadius))$('radius').value=requestedRadius+' m';
+ choose(requestedId);$('go').click();
+}
+}catch(e){$('where').textContent=$('status').textContent='Datenfehler. Bitte die vollständige HTML-Datei erneut herunterladen.';document.querySelectorAll('button,select,input').forEach(b=>b.disabled=true)}
+</script></html>

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+for n in "$@"; do
+ extra=""
+ if [ "$n" = alkis_bezirke:bezirksgrenzen ]; then extra="&count=12"; fi
+ file="${n#*:}.json"
+ curl -fsSL --retry 2 --max-time 90 "https://gdi.berlin.de/services/wfs/${n%:*}?service=WFS&version=2.0.0&request=GetFeature&typeNames=$n&outputFormat=application/json$extra" -o "$file.tmp"
+ mv "$file.tmp" "$file"
+done

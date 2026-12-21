@@ -1,0 +1,9 @@
+*.json
+*.tmp
+__pycache__/
+broken.html
+print.pdf
+
+font.zip
+*.png
+print*.pdf
